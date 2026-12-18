@@ -1,9 +1,3 @@
-const img = (id) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=80`;
-
-const pxl = (id) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop`;
-
 const products = [
   // ── CLEANSERS ──────────────────────────────────────────────────────────────
   {
@@ -13,7 +7,7 @@ const products = [
     description:
       "A delicate, no-rinse cleansing water that effortlessly dissolves makeup, sunscreen, and daily impurities. Formulated with rose micellar technology and calming chamomile extract, it leaves skin feeling clean, comfortable, and never stripped.",
     category: "cleanser",
-    image: img("1556228453-5bc7e8de0b6e"),
+    image: "/images/products/01-micellar-cleansing-water.jpg",
     badge: "Bestseller",
     rating: { rate: 4.8, count: 324 },
     ingredients: ["Micellar Spheres", "Rose Water", "Chamomile Extract", "Glycerin", "Allantoin"],
@@ -32,7 +26,7 @@ const products = [
     description:
       "A gentle lathering gel that transforms into a silky foam to purify pores and control excess shine without disrupting the skin's natural moisture barrier. Enriched with niacinamide and green tea polyphenols.",
     category: "cleanser",
-    image: img("1571781926291-c477ebfd024b"),
+    image: "/images/products/02-foaming-gel-cleanser.jpg",
     badge: "New",
     rating: { rate: 4.6, count: 189 },
     ingredients: ["Niacinamide 3%", "Green Tea Extract", "Zinc PCA", "Panthenol", "Salicylic Acid 0.5%"],
@@ -51,7 +45,7 @@ const products = [
     description:
       "A luxurious cleansing oil that melts into a soft milk upon contact with water, dissolving oil-based impurities, waterproof makeup, and airborne pollutants. Leaves a smooth, luminous finish with no greasy residue.",
     category: "cleanser",
-    image: pxl("3685523"),
+    image: "/images/products/03-oil-to-milk-cleanser.jpg",
     badge: null,
     rating: { rate: 4.9, count: 412 },
     ingredients: ["Jojoba Seed Oil", "Camellia Oil", "Vitamin E", "Calendula Extract", "Oat Kernel Extract"],
@@ -70,7 +64,7 @@ const products = [
     description:
       "A unique powder-to-foam cleanser that activates with water to gently exfoliate and brighten. Fruit enzyme complex dissolves dead skin cells while papaya extract promotes a visibly even complexion with each use.",
     category: "cleanser",
-    image: pxl("3762879"),
+    image: "/images/products/04-enzyme-powder-wash.jpg",
     badge: "New",
     rating: { rate: 4.5, count: 143 },
     ingredients: ["Papaya Enzyme (Papain)", "Bromelain", "Rice Bran Powder", "Vitamin C Derivative", "Aloe Vera"],
@@ -91,7 +85,7 @@ const products = [
     description:
       "A high-potency brightening serum with 15% stable Vitamin C (ascorbyl glucoside), ferulic acid, and vitamin E. This antioxidant-rich formula visibly reduces dark spots, evens skin tone, and delivers a luminous, lit-from-within glow.",
     category: "serum",
-    image: img("1570194065650-d99fb4bedf0a"),
+    image: "/images/products/05-vitamin-c-serum.jpg",
     badge: "Bestseller",
     rating: { rate: 4.9, count: 621 },
     ingredients: ["Ascorbyl Glucoside 15%", "Ferulic Acid", "Vitamin E (Tocopherol)", "Niacinamide 5%", "Hyaluronic Acid"],
@@ -110,7 +104,7 @@ const products = [
     description:
       "A multi-molecular hyaluronic acid serum that delivers deep and surface-level hydration. Three weights of HA penetrate at different layers of the skin, providing an immediate plumping effect and long-lasting moisture retention.",
     category: "serum",
-    image: img("1620916566398-39f1143ab7be"),
+    image: "/images/products/06-hyaluronic-serum.jpg",
     badge: "Bestseller",
     rating: { rate: 4.8, count: 538 },
     ingredients: ["Sodium Hyaluronate (3 molecular weights)", "Polyglutamic Acid", "Ceramide NP", "Betaine", "Panthenol"],
@@ -129,7 +123,7 @@ const products = [
     description:
       "A sophisticated retinol complex encapsulated in time-release microspheres for maximum efficacy with minimal irritation. Visibly smooths fine lines, refines skin texture, and promotes cellular renewal overnight.",
     category: "serum",
-    image: pxl("3519672"),
+    image: "/images/products/07-retinol-serum.jpg",
     badge: null,
     rating: { rate: 4.7, count: 287 },
     ingredients: ["Retinol 0.3% (Encapsulated)", "Bakuchiol", "Squalane", "Ceramide Complex", "Peptide-9"],
@@ -148,7 +142,7 @@ const products = [
     description:
       "A reparative, calming serum formulated for sensitized and reactive skin. Centella asiatica, beta-glucan, and ceramides work in synergy to soothe inflammation, rebuild the skin barrier, and restore equilibrium.",
     category: "serum",
-    image: pxl("4041392"),
+    image: "/images/products/08-calm-barrier-serum.jpg",
     badge: null,
     rating: { rate: 4.8, count: 364 },
     ingredients: ["Centella Asiatica Extract 5%", "Beta-Glucan", "Ceramide NP", "Madecassoside", "Allantoin"],
@@ -167,7 +161,7 @@ const products = [
     description:
       "A sophisticated anti-aging serum powered by five biomimetic peptides that target the visible signs of aging. Palmitoyl tripeptide-38 boosts collagen synthesis while argireline smooths expression lines for a visibly firmer, lifted appearance.",
     category: "serum",
-    image: pxl("5069385"),
+    image: "/images/products/09-peptide-serum.jpg",
     badge: "New",
     rating: { rate: 4.6, count: 198 },
     ingredients: ["Argireline (Acetyl Hexapeptide-3)", "Palmitoyl Tripeptide-38", "Matrixyl 3000", "Collagen Amino Acids", "Vitamin C"],
@@ -188,7 +182,7 @@ const products = [
     description:
       "A rich yet feather-light day cream with a distinctive velvet finish. Shea butter microspheres deliver time-released hydration throughout the day while squalane and jojoba create a protective veil against environmental stressors.",
     category: "moisturizer",
-    image: img("1612817288484-6f916006741a"),
+    image: "/images/products/10-velvet-day-cream.jpg",
     badge: "Bestseller",
     rating: { rate: 4.8, count: 476 },
     ingredients: ["Shea Butter Microspheres", "Squalane", "Jojoba Esters", "Niacinamide 4%", "Tocopherol"],
@@ -207,7 +201,7 @@ const products = [
     description:
       "A deeply nourishing night treatment that works in harmony with the skin's natural nighttime repair cycle. Encapsulated retinol, bakuchiol, and a ceramide complex work overnight to restore, firm, and renew.",
     category: "moisturizer",
-    image: img("1556228720-195a672e8a03"),
+    image: "/images/products/11-repair-night-cream.jpg",
     badge: null,
     rating: { rate: 4.9, count: 352 },
     ingredients: ["Encapsulated Retinol 0.1%", "Bakuchiol", "Ceramide Complex", "Squalane", "Resveratrol"],
@@ -226,7 +220,7 @@ const products = [
     description:
       "An ultra-light, water-based moisturizing fluid for combination and oily skin types. Oil-free and non-pore-clogging, it delivers 72-hour hydration without heaviness. Mattifying microspheres control shine throughout the day.",
     category: "moisturizer",
-    image: pxl("3690659"),
+    image: "/images/products/12-weightless-moisture-fluid.jpg",
     badge: null,
     rating: { rate: 4.6, count: 231 },
     ingredients: ["Hyaluronic Acid", "Aloe Vera Gel", "Niacinamide 5%", "Mattifying Microspheres", "Zinc PCA"],
@@ -245,7 +239,7 @@ const products = [
     description:
       "An intensely nourishing cream designed for dry, compromised, and mature skin. A proprietary ceramide-lipid complex mimics the skin's natural barrier to lock in moisture, reduce sensitivity, and restore softness.",
     category: "moisturizer",
-    image: pxl("4850217"),
+    image: "/images/products/13-barrier-comfort-cream.jpg",
     badge: "Bestseller",
     rating: { rate: 4.9, count: 489 },
     ingredients: ["Ceramide NP, AP, EOP", "Cholesterol", "Fatty Acids", "Shea Butter", "Oat Extract"],
@@ -264,7 +258,7 @@ const products = [
     description:
       "A unique gel-cream hybrid that delivers both instant radiance and lasting hydration. Pearlescent micro-minerals catch light beautifully while niacinamide and vitamin C work to even and brighten over time.",
     category: "moisturizer",
-    image: pxl("4612180"),
+    image: "/images/products/14-glow-gel-cream.jpg",
     badge: "New",
     rating: { rate: 4.5, count: 167 },
     ingredients: ["Niacinamide 5%", "Vitamin C Derivative", "Light-Reflecting Mica", "Pearl Extract", "Hyaluronic Acid"],
@@ -285,7 +279,7 @@ const products = [
     description:
       "A completely invisible, weightless mineral-chemical hybrid sunscreen that leaves zero white cast on all skin tones. Broad-spectrum UVA/UVB protection with antioxidant-rich sea buckthorn and vitamin C to enhance protection.",
     category: "sunscreen",
-    image: img("1596755389378-c31d21fd1273"),
+    image: "/images/products/15-invisible-shield-spf.jpg",
     badge: "Bestseller",
     rating: { rate: 4.7, count: 583 },
     ingredients: ["Zinc Oxide 10%", "Octinoxate", "Sea Buckthorn Extract", "Vitamin C", "Glycerin"],
@@ -304,7 +298,7 @@ const products = [
     description:
       "A tinted sunscreen-serum hybrid that evens skin tone while providing reliable SPF 30 protection. The adaptive tint adjusts to your skin tone while niacinamide and HA work beneath the surface.",
     category: "sunscreen",
-    image: pxl("4612126"),
+    image: "/images/products/16-tinted-veil-spf.jpg",
     badge: "New",
     rating: { rate: 4.6, count: 214 },
     ingredients: ["Titanium Dioxide", "Niacinamide 4%", "Hyaluronic Acid", "Adaptive Tint Pigments", "Vitamin E"],
@@ -323,7 +317,7 @@ const products = [
     description:
       "A clean, 100% mineral sunscreen with a satin finish. Reef-safe and formulated without chemical UV filters, it's ideal for sensitive skin, post-treatment skin, and those seeking a fully mineral option.",
     category: "sunscreen",
-    image: pxl("4612151"),
+    image: "/images/products/17-mineral-touch-spf.jpg",
     badge: null,
     rating: { rate: 4.5, count: 176 },
     ingredients: ["Zinc Oxide 20%", "Aloe Vera", "Calendula Extract", "Ceramide NP", "Panthenol"],
@@ -344,7 +338,7 @@ const products = [
     description:
       "A deep-cleansing treatment mask that draws out impurities and excess oil while protecting the skin's moisture levels. White kaolin and French green clay purify; turmeric and niacinamide visibly even skin tone.",
     category: "mask",
-    image: img("1515377905703-c4788e51af15"),
+    image: "/images/products/18-purifying-clay-mask.jpg",
     badge: "Bestseller",
     rating: { rate: 4.7, count: 328 },
     ingredients: ["White Kaolin Clay", "French Green Clay", "Turmeric Extract", "Niacinamide 3%", "Willow Bark Extract"],
@@ -363,7 +357,7 @@ const products = [
     description:
       "A leave-on sleeping mask that transforms skin during the night. Fermented galactomyces filtrate brightens, while pro-xylane and amino acids support overnight repair and restoration.",
     category: "mask",
-    image: img("1601560496309-6e30d1cba4ca"),
+    image: "/images/products/19-sleeping-mask.jpg",
     badge: "Bestseller",
     rating: { rate: 4.9, count: 445 },
     ingredients: ["Galactomyces Ferment Filtrate 70%", "Pro-Xylane", "Amino Acid Complex", "Beta-Glucan", "Squalane"],
@@ -382,7 +376,7 @@ const products = [
     description:
       "A single-use treatment sheet mask saturated in a potent Vitamin C essence. Five minutes of targeted treatment delivers visible radiance and preps skin for the next step in your routine.",
     category: "mask",
-    image: pxl("4850210"),
+    image: "/images/products/20-vitamin-c-sheet-mask.jpg",
     badge: null,
     rating: { rate: 4.5, count: 193 },
     ingredients: ["Vitamin C (Ascorbyl Glucoside) 10%", "Tranexamic Acid", "Niacinamide 5%", "Rose Water", "Hyaluronic Acid"],
@@ -401,7 +395,7 @@ const products = [
     description:
       "A cooling hydrogel face mask infused with rose petal extract, blue tansy, and aloe vera to calm, soothe, and deeply hydrate reactive skin. Ideal after sun exposure, retinol, or chemical exfoliation.",
     category: "mask",
-    image: pxl("3762875"),
+    image: "/images/products/21-hydrogel-mask.jpg",
     badge: "New",
     rating: { rate: 4.7, count: 162 },
     ingredients: ["Rose Petal Extract", "Blue Tansy Essential Oil", "Aloe Vera Gel 90%", "Allantoin", "Ceramide NP"],
@@ -422,7 +416,7 @@ const products = [
     description:
       "A rich, brightening eye cream that targets dark circles, puffiness, and fine lines simultaneously. Caffeine and green tea depuff; niacinamide brightens; retinyl palmitate smooths the delicate periorbital area over time.",
     category: "eye care",
-    image: img("1598440947619-2c35fc9aa908"),
+    image: "/images/products/22-eye-revival-cream.jpg",
     badge: "Bestseller",
     rating: { rate: 4.8, count: 352 },
     ingredients: ["Caffeine 2%", "Niacinamide 4%", "Retinyl Palmitate", "Green Tea Extract", "Hyaluronic Acid"],
@@ -441,7 +435,7 @@ const products = [
     description:
       "A lightweight gel-serum for the eye contour that visibly lifts, firms, and smooths. Argireline peptide relaxes tension-related lines; eyeliss reduces puffiness and strengthens capillary walls to lighten dark circles.",
     category: "eye care",
-    image: img("1540555700478-4be290a9b027"),
+    image: "/images/products/23-eye-lifting-serum.jpg",
     badge: "Bestseller",
     rating: { rate: 4.7, count: 287 },
     ingredients: ["Argireline (Acetyl Hexapeptide-3)", "Eyeliss Peptide Complex", "Collagen Amino Acids", "Vitamin K", "Peptide-9"],
@@ -460,7 +454,7 @@ const products = [
     description:
       "Innovative hydrogel patches infused with 24-hour hyaluronic acid, vitamin C, and gold peptides to deliver a concentrated treatment directly under the eyes. Perfect before an event or as a weekly intensive.",
     category: "eye care",
-    image: pxl("4612194"),
+    image: "/images/products/24-under-eye-patches.jpg",
     badge: "New",
     rating: { rate: 4.6, count: 214 },
     ingredients: ["Hyaluronic Acid", "Vitamin C Derivative", "Gold Peptides", "Collagen", "Niacinamide"],
