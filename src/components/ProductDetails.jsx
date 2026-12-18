@@ -80,7 +80,8 @@ export default function ProductDetails() {
             {/* gallery */}
             <div className="detail-gallery">
               <div className="detail-main-image">
-                <img src={product.image} alt={product.title} />
+                <img src={product.image} alt={product.title}
+                  onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
               </div>
             </div>
 
@@ -226,7 +227,8 @@ export default function ProductDetails() {
                 <Link key={p.id} to={`/products/${p.id}`} className="product-card">
                   <div className="product-card-image-wrap">
                     {p.badge && <span className="product-badge">{p.badge}</span>}
-                    <img src={p.image} alt={p.title} loading="lazy" />
+                    <img src={p.image} alt={p.title} loading="lazy"
+                      onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
                   </div>
                   <div className="product-card-body">
                     <span className="product-card-category">{p.category}</span>

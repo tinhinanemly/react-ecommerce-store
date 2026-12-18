@@ -120,7 +120,8 @@ export default function ProductSection() {
                   {product.badge && (
                     <span className="product-badge">{product.badge}</span>
                   )}
-                  <img src={product.image} alt={product.title} loading="lazy" />
+                  <img src={product.image} alt={product.title} loading="lazy"
+                    onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
                 </div>
                 <div className="product-card-body">
                   <span className="product-card-category">{product.category}</span>

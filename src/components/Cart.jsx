@@ -36,7 +36,8 @@ export default function Cart() {
             {cart.map((item) => (
               <div className="cart-item" key={`${item.id}-${item.size}`}>
                 <div className="cart-item-image">
-                  <img src={item.image} alt={item.title} />
+                  <img src={item.image} alt={item.title}
+                    onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
                 </div>
                 <div className="cart-item-body">
                   <p className="cart-item-category">{item.category}</p>

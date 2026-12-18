@@ -77,7 +77,8 @@ export default function Home() {
                   {product.badge && (
                     <span className="product-badge">{product.badge}</span>
                   )}
-                  <img src={product.image} alt={product.title} loading="lazy" />
+                  <img src={product.image} alt={product.title} loading="lazy"
+                    onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
                 </div>
                 <div className="product-card-body">
                   <span className="product-card-category">{product.category}</span>
@@ -95,7 +96,8 @@ export default function Home() {
         <div className="container">
           <div className="brand-story-grid">
             <div className="brand-story-image">
-              <img src={BRAND_STORY_IMG} alt="Arvena skincare ritual" loading="lazy" />
+              <img src={BRAND_STORY_IMG} alt="Arvena skincare ritual" loading="lazy"
+                onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
             </div>
             <div className="brand-story-content">
               <span className="eyebrow">Our Philosophy</span>
@@ -200,7 +202,8 @@ export default function Home() {
               </Link>
             </div>
             <div className="editorial-banner-image">
-              <img src={EDITORIAL_IMG} alt="Arvena skincare editorial" loading="lazy" />
+              <img src={EDITORIAL_IMG} alt="Arvena skincare editorial" loading="lazy"
+                onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
             </div>
           </div>
         </div>

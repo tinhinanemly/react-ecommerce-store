@@ -191,7 +191,8 @@ export default function Checkout() {
               {cart.map((item) => (
                 <div key={`${item.id}-${item.size}`} className="checkout-summary-item">
                   <div className="checkout-summary-item-img">
-                    <img src={item.image} alt={item.title} />
+                    <img src={item.image} alt={item.title}
+                      onError={(e) => { e.target.onerror = null; e.target.style.visibility = "hidden"; }} />
                   </div>
                   <div className="checkout-summary-item-info">
                     <p className="checkout-summary-item-name">{item.title}</p>
