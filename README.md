@@ -8,9 +8,9 @@ A responsive e-commerce frontend built with **React, Vite, and JavaScript**, fea
 
 ## ✨ Features
 
-* Fetch products from the [Fake Store API](https://fakestoreapi.com/)
+* 24 luxury skincare products with local image assets
 * Browse categories and view product details
-* Select product sizes where applicable
+* Select product volumes where applicable
 * Add, remove, and update cart items
 * Manage quantities and calculate order totals
 * Responsive UI with simulated checkout
@@ -32,7 +32,7 @@ A responsive e-commerce frontend built with **React, Vite, and JavaScript**, fea
 **Prerequisites:** Node.js and npm.
 
 ```bash
-git clone git clone https://github.com/muhdabbasworks/react-ecommerce-store.git
+git clone https://github.com/muhdabbasworks/react-ecommerce-store.git
 cd react-ecommerce-store
 npm install
 npm run dev

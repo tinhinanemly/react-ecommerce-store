@@ -5,19 +5,19 @@ const collections = [
     slug: "serum",
     label: "Serums",
     headline: "Targeted Treatments",
-    bg: "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=800&q=80",
+    bg: "/images/products/05-vitamin-c-serum.jpg",
   },
   {
     slug: "moisturizer",
     label: "Moisturizers",
     headline: "Deep Hydration",
-    bg: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=80",
+    bg: "/images/products/10-velvet-day-cream.jpg",
   },
   {
     slug: "cleanser",
     label: "Cleansers",
     headline: "Ritual Cleansing",
-    bg: "https://images.unsplash.com/photo-1556228453-5bc7e8de0b6e?auto=format&fit=crop&w=800&q=80",
+    bg: "/images/products/01-micellar-cleansing-water.jpg",
   },
 ];
 

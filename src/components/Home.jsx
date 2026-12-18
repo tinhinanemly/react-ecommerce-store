@@ -4,10 +4,8 @@ import { productContext } from "./context/contextCreator";
 import ProductCategories from "./ProductCategories";
 import Newsletter from "./form";
 
-const BRAND_STORY_IMG =
-  "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80";
-const EDITORIAL_IMG =
-  "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=80";
+const BRAND_STORY_IMG = "/images/brand-story.jpg";
+const EDITORIAL_IMG   = "/images/editorial-banner.jpg";
 
 function StarRating({ rate }) {
   return (
