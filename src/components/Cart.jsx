@@ -1,108 +1,145 @@
-import { useContext } from "react"
-import { Link } from "react-router-dom"
+import { useContext } from "react";
+import { Link } from "react-router-dom";
 import { cartContext } from "./context/contextCreator";
 
 export default function Cart() {
+  const { cart, dispatch } = useContext(cartContext);
 
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const shipping  = subtotal >= 80 ? 0 : 8;
+  const total     = subtotal + shipping;
 
-    const {cart, dispatch} = useContext(cartContext)
-
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
-    
-    const total = subtotal + 5
-    
-    if (cart.length === 0) {
-        return (
-            <div className="cart-height">
-                <div className="cart-empty">
-                    <h2>No item in cart</h2>
-                    <Link  to="/products">Back to Shopping</Link>
-                </div>
-            </div>
-        )
-    }
-
+  if (cart.length === 0) {
     return (
-        <section className="cart">
-            <div className="container">
-                <h1>Cart</h1>
-                <div className="cart-grid">
-                    <div className="cart-items">
-                        {cart.map(item => (
-                            <div className="cart-item" key={`${item.id}-${item.size}`}>
-                                <img className="cart-item__image" src={item.image} alt={item.title} />
-                                <div className="cart-item__body">
-                                    <h3>{item.title}</h3>
-                                    <span>{`Size: ${item.size}`}</span>
-                                    <p className="cart-item__qty">Qty: {item.quantity}</p>
-                                    <div className="qty-row">
-                                        <div className="stepper">
-                                            <button disabled={item.quantity === 1} onClick={() => dispatch({type:'DECREASE',  payload: {productId: item.id, size: item.size}})}>&#8722;</button>
-                                            <span className="count">{item.quantity}</span>
-                                            <button
-                                                onClick={() => dispatch({
-                                                    type: 'INCREASE',
-                                                    payload: {
-                                                        productId: item.id,
-                                                        size: item.size
-                                                    }
-                                                })}
-                                            >
-                                                +
-                                            </button>
-                                        </div>
-                                        <p className="cart-item__price">${(item.price * item.quantity).toFixed(2)}</p>
-                                        <button
-                                            className="cart__remove-item"
-                                            onClick={() => dispatch({
-                                                type: 'REMOVE',
-                                                payload: {
-                                                    productId: item.id,
-                                                    size: item.size
-                                                }
-                                            })}
-                                        ></button>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+      <div className="cart-page">
+        <div className="container">
+          <div className="cart-empty-state">
+            <h2>Your cart is empty.</h2>
+            <p>Discover our skincare rituals and find your perfect formula.</p>
+            <Link to="/products" className="btn-primary">
+              Shop the Collection
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-                    <div className="order-summary">
-                        <h3>Order Summary</h3>
-                        
-                        {cart.map(item => (
-                            <div key={`${item.id}-${item.size}`} className="order-summary__row">
-                                <p className="cart-item__title">{item.title}</p>
-                                <p className="cart-item__price">{`${(item.price * item.quantity).toFixed(2)}$ (${item.quantity})`}</p>
-                            </div>
-                        ))}
+  return (
+    <section className="cart-page">
+      <div className="container">
+        <h1>Your Cart</h1>
 
-                        <div className="order-summary__row">
-                            <p className="cart-item__title">Shipping</p>
-                            <p className="cart-item__price">5$</p>
-                        </div>
-
-                        <hr />
-
-                        <div className="order-summary__row">
-                            <h3>Total</h3>
-                            <h3>{`${total.toFixed(2)}$`}</h3>
-                        </div>
-
-                        <div className="order-summary__btns">
-                            <Link className="btn-secondary1" to="/products">Continue Shopping</Link>
-
-                            <Link className="btn-primary1" to="/checkout">Checkout</Link>
-                        </div>
-                        
-                    </div>
+        <div className="cart-layout">
+          {/* Items */}
+          <div className="cart-items">
+            {cart.map((item) => (
+              <div className="cart-item" key={`${item.id}-${item.size}`}>
+                <div className="cart-item-image">
+                  <img src={item.image} alt={item.title} />
                 </div>
+                <div className="cart-item-body">
+                  <p className="cart-item-category">{item.category}</p>
+                  <p className="cart-item-title">{item.title}</p>
+                  <p className="cart-item-volume">{item.size}</p>
 
-                
+                  <div className="cart-item-controls">
+                    <div className="stepper">
+                      <button
+                        disabled={item.quantity === 1}
+                        onClick={() =>
+                          dispatch({
+                            type: "DECREASE",
+                            payload: { productId: item.id, size: item.size },
+                          })
+                        }
+                        aria-label="Decrease quantity"
+                      >
+                        −
+                      </button>
+                      <span className="count">{item.quantity}</span>
+                      <button
+                        onClick={() =>
+                          dispatch({
+                            type: "INCREASE",
+                            payload: { productId: item.id, size: item.size },
+                          })
+                        }
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <span className="cart-item-price">
+                      ${(item.price * item.quantity).toFixed(2)}
+                    </span>
+
+                    <button
+                      className="cart-item-remove"
+                      onClick={() =>
+                        dispatch({
+                          type: "REMOVE",
+                          payload: { productId: item.id, size: item.size },
+                        })
+                      }
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Summary */}
+          <div className="order-summary">
+            <p className="order-summary-title">Order Summary</p>
+
+            {cart.map((item) => (
+              <div key={`${item.id}-${item.size}`} className="summary-row">
+                <span>
+                  {item.title} · {item.size} × {item.quantity}
+                </span>
+                <span>${(item.price * item.quantity).toFixed(2)}</span>
+              </div>
+            ))}
+
+            <hr className="summary-divider" />
+
+            <div className="summary-row">
+              <span>Subtotal</span>
+              <span>${subtotal.toFixed(2)}</span>
             </div>
-            
-        </section>
-        
-    )
+            <div className="summary-row">
+              <span>Shipping</span>
+              <span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+            </div>
+
+            <hr className="summary-divider" />
+
+            <div className="summary-total">
+              <span className="summary-total-label">Total</span>
+              <span className="summary-total-amount">${total.toFixed(2)}</span>
+            </div>
+
+            {subtotal < 80 && (
+              <p style={{ fontSize: "0.75rem", color: "var(--taupe)", marginBottom: "1rem", textAlign: "center" }}>
+                Add ${(80 - subtotal).toFixed(2)} more for free shipping
+              </p>
+            )}
+
+            <div className="summary-actions">
+              <Link to="/checkout" className="btn-primary">
+                Proceed to Checkout
+              </Link>
+              <Link to="/products" className="btn-secondary">
+                Continue Shopping
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

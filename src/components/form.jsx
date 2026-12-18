@@ -1,62 +1,45 @@
-import { useState } from "react"
+import { useState } from "react";
 
-export default function ContactForm() {
+export default function Newsletter() {
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
-    const [nameInput, setNameInput] = useState("");
-    const [emailInput, setEmailInput] = useState("");
-    const [descriptionInput, setDescriptionInput] = useState("");
-    const [submitted, setSubmitted] = useState(false);
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+  }
 
-    function handleSubmit(event) {
-        event.preventDefault()
-        setSubmitted(true)
-        console.log(`{\n\tname: ${nameInput}\n\temail: ${emailInput}\n\tdescription: ${descriptionInput}\n}`)
-    };
+  return (
+    <section className="newsletter">
+      <div className="container">
+        <div className="newsletter-inner">
+          <span className="eyebrow">Join the Ritual</span>
+          <h2>Skincare wisdom, delivered.</h2>
+          <p>
+            Subscribe for expert skincare guidance, early access to new formulas, and
+            exclusive offers — once a month, never more.
+          </p>
 
-    if (submitted) return   (
-        <div className="form-submitted"><h2>Submitted Successfully</h2></div>
-    )
-
-    return (
-        <div className="container">
-            <section id="contact-form" className="contact-us">
-                <form onSubmit={handleSubmit}>
-                    <div className="input-container">
-                        <label htmlFor="name">Name</label>
-                        <input type="text" id="name"
-                            placeholder="Enter Your Name"
-                            onChange={(e) => setNameInput(e.target.value)}
-                            value={nameInput}
-                            required
-                        />
-                    </div>
-                    
-
-                    <div className="input-container">
-                        <label htmlFor="email">Email</label>
-                        <input type="email" id="email"
-                            placeholder="Enter Your Email "
-                            onChange={(e) => setEmailInput(e.target.value)}
-                            value={emailInput}
-                            required
-                        />
-                    </div>
-                    
-
-                    <div className="input-container">
-                        <label htmlFor="description">Description</label>
-                        <textarea id="description" rows="4"
-                            placeholder="Type here"
-                            onChange={(e) => setDescriptionInput(e.target.value)}
-                            value={descriptionInput}
-                            required
-                        />
-                    </div>
-
-                    <button className="btn-primary1">Submit</button>
-                    
-                </form>
-            </section>
+          {submitted ? (
+            <p className="newsletter-success">
+              Thank you for joining. Your first message arrives soon.
+            </p>
+          ) : (
+            <form className="newsletter-form" onSubmit={handleSubmit}>
+              <input
+                type="email"
+                placeholder="Your email address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                aria-label="Email address"
+              />
+              <button type="submit">Subscribe</button>
+            </form>
+          )}
         </div>
-    )
+      </div>
+    </section>
+  );
 }

@@ -1,182 +1,244 @@
-import {useContext, useState } from "react"
-import { useParams, Link } from "react-router-dom"
+import { useContext, useState } from "react";
+import { useParams, Link } from "react-router-dom";
 import { productContext, cartContext } from "./context/contextCreator";
 
+function StarRating({ rate }) {
+  return (
+    <div className="star-row" aria-label={`Rated ${rate} out of 5`}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <span key={n} className="star" style={{ opacity: n <= Math.round(rate) ? 1 : 0.25 }}>
+          ★
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function ProductDetails() {
+  const { products } = useContext(productContext);
+  const { cart, dispatch } = useContext(cartContext);
+  const { id } = useParams();
 
+  const product = products.find((p) => p.id === Number(id));
 
-    const {products, isLoading, error} = useContext(productContext)
-    const {cart, dispatch} = useContext(cartContext)
+  const [count, setCount]           = useState(1);
+  const [selectedVolume, setVolume] = useState(null);
 
-
-    function currSize() {
-        if (size === "m") return "Medium"
-        if (size === "s") return "Small"
-        if (size === "l") return "Large"
-        if (size === "xl") return "Extra Large"
-    }
-
-
-    const { id } = useParams()
-    const product = products.find(product => product.id === Number(id))
-
-    const [count, setCount] = useState(1)
-
-    const [size, setSize] = useState("m")
-
-    if (isLoading) {
-        return (
-            <div className="loading-container">
-                <div className="loading"></div>
-
-            </div>
-        )
-    }
-
-    if (error) return <h2>Unable to load products: {error}</h2>
-
-    if (!product) {
-        return (
-            <div className="not-product">
-                <h1>Product Not Found</h1>
-                <p>Sorry, this product doesn't exist or is unavailable.</p>
-                <Link to="/products">Back to Products</Link>
-            </div>
-        );
-    }
-
-
-
-
-    function addProduct(product) {
-        const selectedSize = currSize()
-
-        const existing = cart.find(
-            cartItem =>
-                cartItem.id === product.id &&
-                cartItem.size === selectedSize
-        )
-
-        if (existing) {
-            for (let i = 0; i < count; i++) {
-                dispatch({
-                    type: 'INCREASE',
-                    payload: {
-                        productId: product.id,
-                        size: selectedSize
-                    }
-                })
-            }
-        } else {
-            dispatch({
-                type: 'ADD',
-                payload: {
-                    ...product,
-                    quantity: count,
-                    size: selectedSize
-                }
-            })
-        }
-    }
-
-    
-
-    const relatedProducts = products.filter(prod => (prod.id !== Number(id) && prod.category === product.category))
-
-    
+  if (!product) {
     return (
-            <>    
-                <div className="layout container">
+      <div className="not-found-page container">
+        <h1>Product Not Found</h1>
+        <p>This product doesn't exist or is no longer available.</p>
+        <Link to="/products" className="btn-primary" style={{ marginTop: "1.5rem" }}>
+          Back to Shop
+        </Link>
+      </div>
+    );
+  }
 
-                
-                    <div className="gallery">
-                        <div className="frame">
-                            <img src={product.image} alt={product.title} id="mainImage" />
-                        </div>
-                    </div>
-                
-                    <div className="info">
-                        <p className="eyebrow">{product.category}</p>
-                    <h1>{product.title}</h1>
-                
-                    <div className="meta-row">
-                        <span className="rating">{product.rating?.rate}</span>
-                        <span className="review-count">{`${product.rating.count} reviews`}</span>
-                    </div>
-                
-                    <p className="price">{product.price} <span className="was">{`$${(product.price + 10).toFixed(2)}`}</span></p>
-                
-                    <p className="lede">{product.description}</p>
-                
-                    <div className="field">
-                        <div className="field-label">
-                            <span>Size</span>
-                            <span className="picked">{`${currSize()} Selected`}</span>
-                        </div>
-                        <div className="sizes">
-                            <button onClick={() => setSize("s")} className={`size-btn ${size === "s"? "selected" : ""}` }>S</button>
-                            <button onClick={() => setSize("m")} className={`size-btn ${size === "m"? "selected": ""}` }>M</button>
-                            <button onClick={() => setSize("l")} className={`size-btn ${size === "l"? "selected": ""}` }>L</button>
-                            <button onClick={() => setSize("xl")} className={`size-btn ${size === "xl"? "selected": ""}` }>XL</button>
-                        </div>
-                    </div>
-                
-                    <div className="qty-row">
-                        <div className="stepper">
-                            <button disabled={count === 1} onClick={() => setCount(prev => Math.max(1, prev -1))}>&#8722;</button>
-                            <span className="count">{count}</span>
-                            <button onClick={() => setCount(prev =>  prev +1)}>+</button>
-                        </div>
-                        <span className="stock">In stock &mdash; ships in 2 days</span>
-                    </div>
-                
-                    <div className="actions">
-                        <button onClick={() => addProduct(product)} className="btn-secondary1">Add to cart</button>
-                        <Link to="/cart" className="btn-primary1" onClick={() => addProduct(product)} >Buy now</Link>
-                    </div>
-                
-                    <div className="assurances">
-                        <span>Free returns within 30 days</span>
-                        <span>Ships worldwide</span>
-                    </div>
-                
-                    <div className="accordion">
-                        <details open>
-                            <summary>Description</summary>
-                            <p className="accordion-body">{product.description}</p>
-                        </details>
-                        
-                        <details>
-                            <summary>Shipping and returns</summary>
-                            <p className="accordion-body">Orders placed before 2pm ship the same day. Free returns within 30 days if the jacket doesn't fit &mdash; print a label from your orders page.</p>
-                        </details>
-                    </div>
-                    </div>
-                
+  const activeVolume = selectedVolume ?? product.volumes[0];
+
+  function addToCart() {
+    const existing = cart.find(
+      (item) => item.id === product.id && item.size === activeVolume
+    );
+    if (existing) {
+      for (let i = 0; i < count; i++) {
+        dispatch({ type: "INCREASE", payload: { productId: product.id, size: activeVolume } });
+      }
+    } else {
+      dispatch({
+        type: "ADD",
+        payload: { ...product, quantity: count, size: activeVolume },
+      });
+    }
+  }
+
+  const related = products
+    .filter((p) => p.id !== product.id && p.category === product.category)
+    .slice(0, 4);
+
+  return (
+    <>
+      <article className="product-detail">
+        <div className="container">
+          {/* breadcrumb */}
+          <nav className="detail-breadcrumb" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span>›</span>
+            <Link to="/products">Shop</Link>
+            <span>›</span>
+            <Link to={`/products?category=${product.category}`}
+              style={{ textTransform: "capitalize" }}>
+              {product.category}
+            </Link>
+            <span>›</span>
+            <span style={{ color: "var(--espresso)" }}>{product.title}</span>
+          </nav>
+
+          <div className="detail-grid">
+            {/* gallery */}
+            <div className="detail-gallery">
+              <div className="detail-main-image">
+                <img src={product.image} alt={product.title} />
+              </div>
+            </div>
+
+            {/* info */}
+            <div className="detail-info">
+              <span className="eyebrow">{product.category}</span>
+
+              {product.badge && (
+                <span className="product-badge" style={{ marginBottom: "0.75rem", display: "inline-block" }}>
+                  {product.badge}
+                </span>
+              )}
+
+              <h1 className="detail-title">{product.title}</h1>
+
+              <div className="detail-rating">
+                <StarRating rate={product.rating.rate} />
+                <span className="detail-rating-count">
+                  {product.rating.rate} · {product.rating.count} reviews
+                </span>
+              </div>
+
+              <p className="detail-price">${product.price.toFixed(2)}</p>
+
+              <p className="detail-description">{product.description}</p>
+
+              {/* Volume selector */}
+              <div className="detail-field">
+                <div className="detail-field-label">
+                  <span>Volume</span>
+                  <span className="selected-vol">{activeVolume} selected</span>
                 </div>
-
-                <div className="related">
-                    <h2>You may also like</h2>
-                    <div className="related-grid">
-                        {relatedProducts.slice(0, 4).map(relProd => 
-                            <Link key={relProd.id} to={`/products/${relProd.id}`}>
-
-                                <div className="p-card">
-                                    <div className="thumb-wrap">
-                                        <span className="rating badge">{relProd.rating?.rate}</span>
-                                        <img src={relProd.image} alt="" />
-                                    </div>
-                                    <div className="body">
-                                        <p className="name">{relProd.title}</p>
-                                        <p className="desc">{relProd.description}</p>
-                                        <p className="price">{relProd.price}</p>
-                                    </div>
-                                </div>
-                            </Link>
-                        )}
-                        
-                    </div>
+                <div className="volume-options">
+                  {product.volumes.map((vol) => (
+                    <button
+                      key={vol}
+                      className={`vol-btn${activeVolume === vol ? " selected" : ""}`}
+                      onClick={() => setVolume(vol)}
+                    >
+                      {vol}
+                    </button>
+                  ))}
                 </div>
-            </>
-    )
-};
+              </div>
+
+              {/* Quantity */}
+              <div className="detail-qty-row">
+                <div className="stepper">
+                  <button
+                    disabled={count === 1}
+                    onClick={() => setCount((c) => Math.max(1, c - 1))}
+                    aria-label="Decrease quantity"
+                  >
+                    −
+                  </button>
+                  <span className="count">{count}</span>
+                  <button
+                    onClick={() => setCount((c) => c + 1)}
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+                <span className="detail-stock">In stock · Ships in 2–4 days</span>
+              </div>
+
+              {/* Actions */}
+              <div className="detail-actions">
+                <button className="btn-primary" onClick={addToCart}>
+                  Add to Cart
+                </button>
+                <Link
+                  to="/cart"
+                  className="btn-secondary"
+                  onClick={addToCart}
+                >
+                  Buy Now
+                </Link>
+              </div>
+
+              {/* Assurances */}
+              <div className="detail-assurances">
+                <span>Free returns within 30 days</span>
+                <span>Free shipping over $80</span>
+                <span>Dermatologist tested</span>
+              </div>
+
+              {/* Accordions */}
+              <div className="accordion">
+                <details open>
+                  <summary>Benefits</summary>
+                  <div className="accordion-body">
+                    <ul>
+                      {product.benefits.map((b, i) => (
+                        <li key={i}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+
+                <details>
+                  <summary>Key Ingredients</summary>
+                  <div className="accordion-body">
+                    <ul>
+                      {product.ingredients.map((ing, i) => (
+                        <li key={i}>{ing}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+
+                <details>
+                  <summary>How to Use</summary>
+                  <p className="accordion-body">
+                    Apply a small amount to clean, dry skin. Use morning and/or evening
+                    as directed. Always follow with SPF during the day. Patch test
+                    recommended for sensitive skin. Store in a cool, dry place away from
+                    direct sunlight.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>Shipping & Returns</summary>
+                  <p className="accordion-body">
+                    Orders placed before 2 pm ship the same business day. Free standard
+                    shipping on orders over $80. Free returns within 30 days — print a
+                    return label from your order confirmation email.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {/* Related products */}
+      {related.length > 0 && (
+        <section className="related-section">
+          <div className="container">
+            <h2>You May Also Like</h2>
+            <div className="products-grid">
+              {related.map((p) => (
+                <Link key={p.id} to={`/products/${p.id}`} className="product-card">
+                  <div className="product-card-image-wrap">
+                    {p.badge && <span className="product-badge">{p.badge}</span>}
+                    <img src={p.image} alt={p.title} loading="lazy" />
+                  </div>
+                  <div className="product-card-body">
+                    <span className="product-card-category">{p.category}</span>
+                    <p className="product-card-title">{p.title}</p>
+                    <p className="product-card-price">${p.price.toFixed(2)}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

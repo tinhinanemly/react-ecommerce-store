@@ -1,103 +1,64 @@
-import {useEffect, useReducer, useState } from "react";
-
+import { useReducer, useEffect } from "react";
 import { productContext, cartContext } from "./contextCreator";
-
+import products from "../../data/products";
 
 function cartReducer(state, action) {
-    if (action.type === 'ADD') {
-        return [...state, action.payload]
-    }
-
-    if (action.type === 'INCREASE') {
-        return state.map(product => {
-            if (
-                product.id === action.payload.productId &&
-                product.size === action.payload.size
-            ) {
-                return {
-                    ...product,
-                    quantity: product.quantity + 1
-                }
-            }
-
-            return product
-        })
-    }
-
-    if (action.type === 'DECREASE') {
-        return state.map(product => {
-            if (
-                product.id === action.payload.productId &&
-                product.size === action.payload.size &&
-                product.quantity > 1
-            ) {
-                return {
-                    ...product,
-                    quantity: product.quantity - 1
-                }
-            }
-
-            return product
-        })
-    }
-
-    if (action.type === 'REMOVE') {
-        return state.filter(product =>
-            product.id !== action.payload.productId ||
-            product.size !== action.payload.size
-        )
-    }
-
-    if (action.type === 'CLEAR') {
-        return []
-    }
-
-    return state
+  switch (action.type) {
+    case "ADD":
+      return [...state, action.payload];
+    case "INCREASE":
+      return state.map((item) =>
+        item.id === action.payload.productId && item.size === action.payload.size
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    case "DECREASE":
+      return state.map((item) =>
+        item.id === action.payload.productId &&
+        item.size === action.payload.size &&
+        item.quantity > 1
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      );
+    case "REMOVE":
+      return state.filter(
+        (item) =>
+          item.id !== action.payload.productId || item.size !== action.payload.size
+      );
+    case "CLEAR":
+      return [];
+    default:
+      return state;
+  }
 }
 
-export function CartContextProvider({children}) {
-    const [cart, dispatch] = useReducer(cartReducer, [])
-
-    return (
-        <cartContext.Provider value={{cart, dispatch}}>
-            {children}
-        </cartContext.Provider>
-    )
+function initCart() {
+  try {
+    const stored = localStorage.getItem("arvena_cart");
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
 }
 
+export function CartContextProvider({ children }) {
+  const [cart, dispatch] = useReducer(cartReducer, null, initCart);
 
-export default function ContextProvider({children}) {
-    const [products, setProducts] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState(null);
-    useEffect(() => {
-        async function fetchProducts() {
-            try {
-                setIsLoading(true)
-                setError(null)
-                const response = await fetch('https://fakestoreapi.com/products');
-                if (!response.ok) {
-                    throw new Error("Failed to fetch Products");
-                }
+  useEffect(() => {
+    localStorage.setItem("arvena_cart", JSON.stringify(cart));
+  }, [cart]);
 
-                const data = await response.json();
-                setProducts(data)
-            }
-            catch(err) {
-                setError(err.message)
-            } 
-            finally {
-                setIsLoading(false)
-            }
-        }
+  return (
+    <cartContext.Provider value={{ cart, dispatch }}>
+      {children}
+    </cartContext.Provider>
+  );
+}
 
-        fetchProducts()
-
-    }, [])
-
-    return (
-        <productContext.Provider value={{products, setProducts, isLoading, error}}>
-            {children}
-        </productContext.Provider>
-    )
-};
+export default function ContextProvider({ children }) {
+  return (
+    <productContext.Provider value={{ products }}>
+      {children}
+    </productContext.Provider>
+  );
+}
